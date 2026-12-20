@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797752064537,
+      "tag": "0000_farmstay_initial_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797752251731,
+      "tag": "0001_booking_rules",
+      "breakpoints": true
+    }
+  ]
+}

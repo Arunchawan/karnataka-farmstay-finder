@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Farm stays, bookings, profiles and roles live in Lovable Cloud tables; the browser reads and writes them with the generated client under row-level security. Why: access rules stay in one place, the database.
+- Host access is the `host` role in `user_roles`, checked with `has_role`; never a client-side flag. Why: prevents self-promotion.
+- Rules the app enforces (booking validation, stay filtering) are pure functions in `src/lib/` with tests in `src/test/`. Why: they can be tested without a browser.
+- AI calls go through `@lovable.dev/ai-gateway` in `src/lib/*.server.ts`, called from a server function; the model may only pick stays from the database list. Why: keeps the key server-side and recommendations real.
+- Stay photos are bundled assets mapped by slug in `src/lib/stay-images.ts`. Why: the sample stays have no uploaded photos.
