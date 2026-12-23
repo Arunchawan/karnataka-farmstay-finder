@@ -68,13 +68,18 @@ export type Database = {
           created_at: string
           description: string
           district: string
+          facilities: string[]
           host_name: string
           id: string
+          is_sample: boolean
+          latitude: number | null
+          longitude: number | null
           max_guests: number
           name: string
           place: string
           price_per_night: number
           slug: string
+          stay_type: string | null
         }
         ComputedFields: never
         Insert: {
@@ -82,26 +87,36 @@ export type Database = {
           created_at?: string
           description: string
           district: string
+          facilities?: string[]
           host_name: string
           id?: string
+          is_sample?: boolean
+          latitude?: number | null
+          longitude?: number | null
           max_guests?: number
           name: string
           place: string
           price_per_night: number
           slug: string
+          stay_type?: string | null
         }
         Update: {
           activities?: string[]
           created_at?: string
           description?: string
           district?: string
+          facilities?: string[]
           host_name?: string
           id?: string
+          is_sample?: boolean
+          latitude?: number | null
+          longitude?: number | null
           max_guests?: number
           name?: string
           place?: string
           price_per_night?: number
           slug?: string
+          stay_type?: string | null
         }
         Relationships: []
       }
