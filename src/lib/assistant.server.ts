@@ -33,7 +33,7 @@ Guests describe the trip they want in plain language. Recommend stays ONLY from 
 export async function recommendStays(turns: ChatTurn[]): Promise<AssistantResult> {
   const { data: stays, error } = await supabase
     .from("farm_stays")
-    .select("slug, name, place, district, price_per_night, max_guests, activities, description")
+    .select("slug, name, place, district, price_per_night, max_guests, stay_type, facilities, activities, description")
     .order("name", { ascending: true });
   if (error || stays.length === 0) {
     console.error("assistant: could not load stays", error?.message);

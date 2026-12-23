@@ -33,19 +33,29 @@ export function SiteHeader() {
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4">
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src={logo} alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg" />
-          <span className="truncate font-display text-lg font-semibold text-foreground">
+          <span className="truncate font-display text-base font-semibold text-foreground sm:text-lg">
             FarmStay AI
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
-          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <Link to="/">Stays</Link>
+        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
+          <Button asChild variant="ghost" size="sm">
+            <Link
+              to="/"
+              activeOptions={{ exact: true, includeSearch: false }}
+              activeProps={{ className: "bg-accent text-accent-foreground" }}
+            >
+              Stays
+            </Link>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link to="/assistant">
+            <Link
+              to="/assistant"
+              aria-label="Ask AI"
+              activeProps={{ className: "bg-accent text-accent-foreground" }}
+            >
               <MessageCircle className="size-4" />
-              <span>Ask AI</span>
+              <span className="hidden sm:inline">Ask AI</span>
             </Link>
           </Button>
 
