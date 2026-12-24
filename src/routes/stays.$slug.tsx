@@ -1,8 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, MapPin, Users } from "lucide-react";
+import { ArrowLeft, Check, MapPin, Users } from "lucide-react";
 
 import { BookingForm } from "@/components/booking-form";
+import { SampleBadge } from "@/components/route-error";
 import { formatRupees } from "@/lib/format";
 import { stayImage } from "@/lib/stay-images";
 import { stayQueryOptions } from "@/lib/stays";
@@ -80,7 +81,15 @@ function StayPage() {
             />
           </div>
 
-          <h1 className="mt-6 text-3xl font-semibold leading-tight sm:text-4xl">{stay.name}</h1>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {stay.is_sample ? <SampleBadge /> : null}
+            {stay.stay_type ? (
+              <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                {stay.stay_type}
+              </span>
+            ) : null}
+          </div>
+          <h1 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">{stay.name}</h1>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <MapPin className="size-4" />
@@ -93,9 +102,30 @@ function StayPage() {
             <span>Hosted by {stay.host_name}</span>
           </div>
 
+          {stay.is_sample ? (
+            <p className="mt-5 max-w-2xl rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-secondary-foreground">
+              This is a sample listing that shows how the site works. It is not a real property, and
+              its name, price and host are examples.
+            </p>
+          ) : null}
+
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground">
             {stay.description}
           </p>
+
+          {stay.facilities.length > 0 ? (
+            <>
+              <h2 className="mt-8 text-xl font-semibold">Facilities</h2>
+              <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                {stay.facilities.map((facility) => (
+                  <li key={facility} className="flex items-center gap-2">
+                    <Check className="size-4 shrink-0 text-primary" />
+                    {facility}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
 
           <h2 className="mt-8 text-xl font-semibold">Activities</h2>
           <ul className="mt-3 flex flex-wrap gap-2">

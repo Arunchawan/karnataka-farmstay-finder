@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 
+import { SampleBadge } from "@/components/route-error";
 import { formatRupees } from "@/lib/format";
 import { stayImage } from "@/lib/stay-images";
 import type { Stay } from "@/lib/stays";
@@ -14,7 +15,7 @@ export function StayCard({ stay, priority }: { stay: Stay; priority: boolean }) 
       params={{ slug: stay.slug }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-transform hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
     >
-      <div className="aspect-[4/3] overflow-hidden bg-muted">
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <img
           src={stayImage(stay.slug)}
           alt={`${stay.name} in ${stay.place}`}
@@ -24,9 +25,15 @@ export function StayCard({ stay, priority }: { stay: Stay; priority: boolean }) 
           fetchPriority={priority ? "high" : "auto"}
           className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        {stay.is_sample ? <SampleBadge className="absolute left-3 top-3 shadow-soft" /> : null}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="min-w-0">
+          {stay.stay_type ? (
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              {stay.stay_type}
+            </p>
+          ) : null}
           <h3 className="text-lg font-semibold leading-snug text-card-foreground">{stay.name}</h3>
           <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
             <MapPin className="size-3.5 shrink-0" />
