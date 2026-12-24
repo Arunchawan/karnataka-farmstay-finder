@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { formatRupees } from "@/lib/format";
-import { filterStays, parseActivities } from "@/lib/stay-filters";
+import { filterStays, parseList } from "@/lib/stay-filters";
 import { staysQueryOptions } from "@/lib/stays";
 import { cn } from "@/lib/utils";
 
@@ -76,7 +76,7 @@ function Index() {
   const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
   const topPrice = prices.length > 0 ? Math.max(...prices) : 0;
 
-  const selectedActivities = parseActivities(search.activities);
+  const selectedActivities = parseList(search.activities);
   const maxPrice = Math.min(Math.max(search.maxPrice ?? topPrice, minPrice), topPrice);
   const [sliderValue, setSliderValue] = useState(maxPrice);
   useEffect(() => setSliderValue(maxPrice), [maxPrice]);
